@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja Confeita Mais | Links</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chocolate: #4B2A1A;
+      --doce-leite: #D4A373;
+      --creme: #FDF8F5;
+      --gold: #B8860B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4B2A1A 0%, #2B160D 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+  
+    .fireworks {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .firework {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 15px currentColor;
+    }
+
+    @keyframes burstRealista {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .firework {
+      animation: burstRealista 2s ease-out forwards;
+    }
+
+    
+    .ribbon-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      width: 400px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ribbon-wrapper {
+      position: relative;
+      width: 100%;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .ribbon {
+      position: absolute;
+      height: 50px;
+      background: linear-gradient(135deg, #FF1744 0%, #D500F9 50%, #FF1744 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+      font-size: 16px;
+      letter-spacing: 3px;
+      box-shadow: 0 8px 16px rgba(255, 23, 68, 0.4);
+      border-radius: 8px;
+      padding: 0 20px;
+    }
+
+    .ribbon.left {
+      width: 45%;
+      left: 0;
+      animation: ribbonCutLeftRealista 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+      animation-delay: 0.8s;
+      transform-origin: right center;
+    }
+
+    .ribbon.right {
+      width: 45%;
+      right: 0;
+      animation: ribbonCutRightRealista 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+      animation-delay: 0.8s;
+      transform-origin: left center;
+    }
+
+    @keyframes ribbonCutLeftRealista {
+      0% {
+        transform: rotateZ(0deg) translateX(0);
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: rotateZ(-60deg) translateX(-150px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes ribbonCutRightRealista {
+      0% {
+        transform: rotateZ(0deg) translateX(0);
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: rotateZ(60deg) translateX(150px);
+        opacity: 0;
+      }
+    }
+
+    
+    .scissors {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 50px;
+      z-index: 101;
+      animation: scissorsCut 0.8s ease-in-out forwards;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes scissorsCut {
+      0% {
+        transform: translateX(-50%) scale(0.5) rotateZ(0deg);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.1) rotateZ(-10deg);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.1) rotateZ(10deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0) rotateZ(0deg);
+      }
+    }
+
+  
+    .inauguration-badge {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      background: #FF1744;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: bold;
+      transform: rotate(25deg);
+      z-index: 30;
+      box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: rotate(25deg) scale(1); }
+      50% { transform: rotate(25deg) scale(1.1); }
+    }
+    
+    .deco {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.1;
+      color: white;
+      z-index: 0;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.95);
+      max-width: 400px;
+      width: 100%;
+      border-radius: 40px;
+      padding: 40px 25px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      border: 2px solid var(--doce-leite);
+      z-index: 1;
+    }
+
+    .logo-container {
+      width: 150px;
+      height: 150px;
+      margin: -90px auto 20px;
+      background: white;
+      border-radius: 50%;
+      padding: 5px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      border: 4px solid var(--doce-leite);
+      position: relative;
+    }
+
+    .logo-container img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      color: var(--chocolate);
+      font-size: 42px;
+      margin-bottom: 0px;
+      line-height: 1;
+    }
+
+    .subtitle {
+      color: var(--doce-leite);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      margin-bottom: 30px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      color: var(--chocolate);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .section-label::before, .section-label::after {
+      content: "";
+      height: 1px;
+      width: 40px;
+      background: var(--doce-leite);
+    }
+
+    .atendentes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .atendente {
+      background: var(--creme);
+      border-radius: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(212, 163, 115, 0.3);
+    }
+
+    .atendente:hover {
+      transform: scale(1.05);
+      background: white;
+      box-shadow: 0 10px 20px rgba(75, 42, 26, 0.1);
+    }
+
+    .atendente img {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 2px solid var(--doce-leite);
+    }
+
+    .atendente span {
+      display: block;
+      font-size: 13px;
+      color: var(--chocolate);
+      font-weight: 600;
+    }
+
+    .atendente:nth-child(3) {
+      grid-column: 1 / -1;  
+      width: 50%;           
+      margin: 0 auto;      
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      text-decoration: none;
+      background: var(--chocolate);
+      color: white;
+      padding: 16px;
+      border-radius: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(75, 42, 26, 0.3);
+    }
+
+    .btn:hover {
+      background: #361e13;
+      transform: translateY(-2px);
+    }
+
+    
+    footer {
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(212, 163, 115, 0.2); /* Linha fina divisória */
+      font-size: 10px; /* Fonte menor */
+      color: #888;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+
+  <div class="fireworks" id="fireworks"></div>
+
+  <!-- FITA DE INAUGURAÇÃO -->
+  <div class="ribbon-container" id="ribbonContainer">
+    <div class="scissors" id="scissors">✂️</div>
+    <div class="ribbon-wrapper">
+      <div class="ribbon left">🎉 INAUGURAÇÃO 🎉</div>
+      <div class="ribbon right">🎉 EM BREVE </div>
+    </div>
+  </div>
+
+  <div class="deco" style="top:10%; left:10%;">👨‍🍳</div>
+  <div class="deco" style="top:70%; left:5%;">🍪</div>
+  <div class="deco" style="top:20%; right:10%;">🍰</div>
+  <div class="deco" style="top:40%; right:15%; animation-delay: 2s;">🍫</div>
+
+  <div class="card">
+    <!-- BADGE -->
+    <div class="inauguration-badge"></div>
+
+    <div class="logo-container">
+      <img src="https://i.ibb.co/NbpTQ5D/IMG-20260302-WA0042.jpg" alt="Logo Confeita Mais">
+    </div>
+
+    <h1>Confeita Mais</h1>
+    <p class="subtitle">A arte de adoçar momentos</p>
+
+    <div class="section-label">FALE COM NOSSOS ESPECIALISTAS</div>
+
+    <div class="atendentes">
+      <div class="atendente" onclick="enviarZap('558391394485', 'Jaqueline')">
+        <img src="https://i.ibb.co/HsdfjPy/IMG-20260304-WA0114.jpg" " alt="Jaqueline">
+        <span>Jaqueline
+              Delivery
+        </span>
+      </div>
+
+      <div class="atendente" onclick="enviarZap('558398884504', 'Ana')">
+        <img src="https://i.ibb.co/SDcQfPBC/IMG-20260304-WA0113.jpg" " alt="Ana">
+        <span>Ana
+            Delivery
+        </span>
+      </div>
+    
+      <div class="atendente" onclick="enviarZap('558393961285', 'Alisson')">
+        <img src="https://i.ibb.co/1g4hv9R/IMG-20260304-WA0107.jpg" alt="Alisson-Personalizado">
+        <span>ALISSON
+               personalizadoss
+        </span>
+      </div>
+    </div>
+
+    <div class="section-label">NOSSA LOJA</div>
+
+    <a href="https://www.confeitamais.com.br/" class="btn btn-site">
+      <span>🛒</span> ACESSAR NOSSO SITE
+    </a>
+
+    <a href="https://maps.app.goo.gl/wQjY7U17PF4y2E6N7" target="_blank" class="btn">
+      <span>📍</span> COMO CHEGAR NA LOJA
+    </a>
+
+    <footer>
+      &copy; 2026 CONFEITA MAIS-TODOS OS DIREITOS RESERVADOS. 
+      DESENVOLVIDO POR CONFEITA MAIS TECH.
+      
+    </footer>
+  </div>
+
+  <script>
+    function enviarZap(numero, nome) {
+      const msg = encodeURIComponent(`Olá ${nome}! Gostaria de informações sobre os produtos da Confeita Mais. 🍰`);
+      window.open(`https://wa.me/${numero}?text=${msg}`, '_blank');
+    }
+
+
+    function criarFogoRealista(x, y) {
+      const cores = ['#FFD700', '#FFA500', '#FF4500', '#FF1744', '#D500F9', '#00E676', '#2979F0', '#00BCD4', '#FF6E40', '#FFEB3B'];
+      const particulas = 80;
+
+      for (let i = 0; i < particulas; i++) {
+        const particula = document.createElement('div');
+        particula.className = 'firework';
+
+        const cor = cores[Math.floor(Math.random() * cores.length)];
+        particula.style.color = cor;
+        particula.style.left = x + 'px';
+        particula.style.top = y + 'px';
+
+        const angulo = (Math.PI * 2 * i) / particulas;
+        const velocidade = 120 + Math.random() * 200;
+
+        const tx = Math.cos(angulo) * velocidade;
+        const ty = Math.sin(angulo) * velocidade - 80;
+
+        particula.style.setProperty('--tx', tx + 'px');
+        particula.style.setProperty('--ty', ty + 'px');
+
+        document.getElementById('fireworks').appendChild(particula);
+
+        setTimeout(() => particula.remove(), 2000);
+      }
+    }
+
+       
+    
+    window.addEventListener('load', () => {
+
+      //  Explosão - Centro d tela
+      setTimeout(() => {
+        criarFogoRealista(window.innerWidth / 2, window.innerHeight / 3);
+      }, 800);
+
+      // 2ª Explosão 
+      setTimeout(() => {
+        criarFogoRealista(window.innerWidth / 4, window.innerHeight / 4);
+      }, 3000);
+
+      
+      setTimeout(() => {
+        criarFogoRealista((window.innerWidth * 3) / 4, window.innerHeight / 4);
+      }, 5000);
+
+      
+      setTimeout(() => {
+        const ribbonContainer = document.getElementById('ribbonContainer');
+        if (ribbonContainer) {
+          ribbonContainer.style.display = 'none';
+        }
+      }, 3500);
+    });
+  </script>
+</body>
+</html>
